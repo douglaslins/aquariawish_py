@@ -44,7 +44,7 @@ HOYO_GACHA_COUNTER names its own sources in [REFERENCES.md](https://github.com/P
 
 genshin.py also has a table of server UTC offsets (`SERVER_TIMEZONES` in `genshin/constants.py`) with the same values as this program's (America -5, Europe +1, Asia, Taiwan, Hong Kong, Macao and China +8). Whether this program's table was taken from it or from the games' published server time zones is not recorded. The region labels for Zenless Zone Zero prefixes 13 and 17 differ from genshin.py's server names. Where the numbers -100, -101 and -110 entered this program is not recorded.
 
-## Other work that shaped the program
+## Other works that shaped the program
 
 | Source | Holder and license, as found | What it contributed |
 |---|---|---|
@@ -82,11 +82,3 @@ Items in the code marked `[U]` are not confirmed on a live account. Account sync
 
 - **2026-11-10, tag `3335db7`.** The first release. A later inspection of its zip found: no license or notices file; the font file `genshin.woff2` (the project's own note called it a commercial typeface used in the game that must not be redistributed) and four D-DIN font files (whose license terms were not established); `data/selfcheck.txt`, which listed a folder on the build computer; the OpenSSL and WebView2 libraries without their license texts; and build-tool modules that the program does not use.
 - **2026-11-12, tag `31180a4`.** The current release. It adds the license and notices files and no longer contains those font files. The notices file inside its zip is older than the one in the repository. As of 2026-11-25 it was the only tag and release in this repository. Whether anyone downloaded the earlier release is not known.
-
-## Not recorded
-
-- Who wrote the two research files and how they relate to Kimi's document, and what the corrections of 2026-10-21 and 22 changed.
-- The model version of each Claude session.
-- The origin of the first version of `banner_tracker_test.py`, which was written before the surviving record.
-- Where the retcode numbers -100, -101 and -110 and the table of UTC offsets and Zenless Zone Zero UID labels in `pt/games.py` came from.
-- The operator of `api.ennead.cc`.
