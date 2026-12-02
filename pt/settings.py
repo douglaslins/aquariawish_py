@@ -13,6 +13,8 @@ from pt import paths
 
 log = logging.getLogger("pt.settings")
 
+# Credit: the default luck-grade cutoffs ("grade") and the default Star Rail loss pool ("lossPool") are those of HOYO_GACHA_COUNTER
+# (MIT, Copyright (c) 2025 Phunyawee, commit ae6cce2); see docs/provenance.md.
 DEFAULTS = {
     "language": "English", "times": "Local",
     "track": {"genshin": True, "hsr": True, "zzz": True},

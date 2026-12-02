@@ -1,7 +1,7 @@
 """Pull records: reading the API's items and UIGF files into one shape, and writing UIGF v4.0 and CSV.
 
 Times in the API and in UIGF files are the server's local time; the store keeps unix seconds (UTC), using the UTC offset of the account's
-region (pt/games.py region_of). IDs are kept as the numeric strings the API gives and compared as integers (analysis D5).
+region (pt/games.py region_of). IDs are kept as the numeric strings the API gives and compared as integers, never as text.
 
 UIGF v4.0 (checked against the archived standard page, uigf.org/en/standards/uigf-legacy-v4.0.html; the current page names v4.2 and was not
 readable here): info {export_timestamp, export_app, export_app_version, version}; hk4e / hkrpg / nap arrays of accounts

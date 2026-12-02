@@ -1,8 +1,8 @@
-"""The pull database: data/pulls.sqlite (rebuild analysis section 4 and defects D1 to D4, D9).
+"""The pull database: data/pulls.sqlite.
 
-One row per pull, keyed by (game, uid, id): the same ID of two games or two accounts is never one row (D1). The ID is kept as the text the
-API sends and as an integer for ordering (D5: never a float). Rows are added with INSERT OR IGNORE, so pulls that are already stored are
-never changed and never doubled (D2); what the API sent that the columns do not hold stays in `raw` (D9).
+One row per pull, keyed by (game, uid, id): the same ID of two games or two accounts is never one row. The ID is kept as the text the
+API sends and as an integer for ordering (never a float). Rows are added with INSERT OR IGNORE, so pulls that are already stored are
+never changed and never doubled; what the API sent that the columns do not hold stays in `raw`.
 
 The store knows nothing about pity, banners or settings: it keeps rows and answers questions about them. Every write raises `version`;
 the caches of pt/tracker.py are valid for one version.

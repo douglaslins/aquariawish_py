@@ -1,4 +1,8 @@
-"""Pity, guarantee and statistics: pure functions over the stored pulls of one account (rebuild analysis section 5, defects D2 to D6, D12).
+"""Pity, guarantee and statistics: pure functions over the stored pulls of one account.
+
+Credit: counting pity oldest pull first with a counter that resets at each 5-star, the hard-pity caps (pt/games.py) and the luck-grade
+cutoffs (pt/settings.py) follow HOYO_GACHA_COUNTER (MIT, Copyright (c) 2025 Phunyawee, https://github.com/Phunyawee/HOYO_GACHA_COUNTER, commit ae6cce2),
+re-implemented in Python; no code was copied. Details: docs/provenance.md.
 
 Pity is counted per pity group (Genshin Wish 1 and Wish 2 are one group), oldest pull first, from the stored history of that group only.
 The first 5-star of a group has a pity that is only a lower bound, because the history may start in the middle of a pity count (the
@@ -99,7 +103,7 @@ def derive(game: Game, group: Group, pulls: list[dict], classify: Optional[Calla
 
 
 def grade(avg: Optional[float], g: dict) -> Optional[str]:
-    """Luck grade from the average pity against the saved thresholds (analysis section 5)."""
+    """Luck grade from the average pity against the saved thresholds (the default thresholds are HOYO_GACHA_COUNTER's; see docs/provenance.md)."""
     if avg is None:
         return None
     return "SS" if avg < g["ss"] else "A" if avg <= g["a"] else "B" if avg <= g["b"] else "C" if avg <= g["c"] else "F"

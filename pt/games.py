@@ -1,4 +1,9 @@
-"""The rules of the three games as data (rebuild analysis section 2 and 7: a registry, not code).
+"""The rules of the three games as data: a registry, not code.
+
+Credit: the per-game API values (`game_biz`, API path, banner codes, top-rarity value), the hard-pity caps, the cost of a pull and the
+default standard 5-star lists follow HOYO_GACHA_COUNTER (MIT, Copyright (c) 2025 Phunyawee, https://github.com/Phunyawee/HOYO_GACHA_COUNTER, commit ae6cce2),
+re-implemented in Python; no code was copied. The UID prefix digits are also listed by genshin.py (MIT, Copyright (c) 2021 sadru, commit 2d20ab1); where the UTC
+offsets next to them came from is not recorded. Details: docs/provenance.md.
 
 Everything here can be wrong in a way only a live account shows; items marked [U] are unverified. The values the screens show
 (pity caps, labels, flip types) are the same as window.PT_RULES in the interface (js/api.js); keep them in step.
@@ -96,7 +101,7 @@ OFFICIAL = {"genshin": {"character": {"pct": 1.6, "pulls": 62.5}, "weapon": {"pc
 # 5-star items that cannot be the featured one: a 5-star of this list on a 50/50 banner is a LOST 50/50. Used only when no banner data
 # covers the time of the pull (pt/banners.py keeps every banner the program has seen). [U] The lists change when a game moves a character
 # into its standard pool; edit data/rules.json ({"standard5": {"genshin": [...]}}) to correct them. For the Star Rail Character Warp the list is
-# the user's loss pool (Settings), not this one (analysis D1); for the Star Rail Light Cone Warp it is "hsr_lightcone" below.
+# the user's loss pool (Settings), not this one (HOYO_GACHA_COUNTER uses a fixed list here); for the Star Rail Light Cone Warp it is "hsr_lightcone" below.
 STANDARD_5 = {
     "genshin": ["Diluc", "Jean", "Keqing", "Mona", "Qiqi", "Tighnari", "Dehya"],
     "zzz": ["Grace Howard", "Koleda Belobog", "Lycaon", "Rina", "Soldier 11"],

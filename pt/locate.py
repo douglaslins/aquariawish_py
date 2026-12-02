@@ -1,11 +1,15 @@
-"""Finding the game's saved link on this computer (rebuild analysis section 4).
+"""Finding the game's saved link on this computer.
 
 When the pull history page of a game is opened, the game's embedded browser saves the page address, which holds a temporary key
 (`authkey`), in its web cache. This module finds the game folder (the folder chosen in Settings, or the one named in the game's log
 file), the newest cache file (`data_2` under `webCaches`) and the addresses with an authkey in it. It reads files only (a cache file that the
 game has locked is read from a copy in a temporary folder, removed at once); the requests are in pt/client.py.
 
-Differences from the reference program, as the analysis recommends: the cache file is read as bytes (it is binary), the whole address is
+Credit: the way the game folder, the cache file and the address are found follows HOYO_GACHA_COUNTER (MIT, Copyright (c) 2025 Phunyawee, https://github.com/Phunyawee/HOYO_GACHA_COUNTER, commit ae6cce2),
+re-implemented in Python; no code was copied. The log file locations are also listed by genshin.py (MIT, Copyright (c) 2021 sadru, commit 2d20ab1).
+Details: docs/provenance.md.
+
+Differences from HOYO_GACHA_COUNTER: the cache file is read as bytes (it is binary), the whole address is
 taken (not cut at `game_biz`), the key is never decoded and encoded again (its text is kept as it is in the file), and an address is only
 used when its host belongs to the game's company (a cache can hold addresses of other sites).
 """

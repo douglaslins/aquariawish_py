@@ -1,6 +1,6 @@
 # Third-party notices
 
-AquariaWish - Pulls Tracker is licensed under the MIT License ([LICENSE](LICENSE)). The MIT License covers this project's own source code and documentation only. This file lists the third-party software, fonts, icons, data and game content that the program uses or distributes, with the notices their licenses require.
+AquariaWish - Pulls Tracker is licensed under the MIT License ([LICENSE](LICENSE)). The MIT License covers this project's own source code and documentation only. This file lists the third-party software, fonts, icons, data and game content that the program uses or distributes, and the projects whose procedures it re-implements, with the notices their licenses require.
 
 The Windows build (`AquariaWish.exe` and the `_internal/` folder) contains the components in the first table. The table was checked against the release zip of tag `31180a4` (SHA-256 `a252a56c868ac8ffcf2c2d3d085c684490c9f6c42e90334c79cd5a0d9e7ade2c`) on 2026-11-13: versions without an asterisk were read from the files in that zip, and versions with an asterisk were resolved from PyPI for Python 3.14 on the same day. A different build can bundle different versions. Check a new build with `pip-licenses --with-license-file` in the build environment and list the files in the archive before publishing it.
 
@@ -54,7 +54,7 @@ Icons are inlined in `pulls_tracker_ui/index.html`.
 
 ## Data and images fetched while the program runs
 
-The program requests the hosts below over HTTPS (see the README section "Network access and APIs"). The program does not own, and does not relicense, anything it downloads. A web search on 2026-11-10 found a license for genshin-db only and no attribution requirement for the other services. These services can have terms that the search did not find.
+The program requests the hosts below over HTTPS (see the README section "Network access and APIs"). The program does not own, and does not relicense, anything it downloads. A web search on 2026-11-10 found a license for genshin-db only and no attribution requirement for the other services. A later check on 2026-12-02 found the terms of Prydwen (see its row). The other services can have terms that the searches did not find.
 
 | Host | Used for | Terms found |
 |---|---|---|
@@ -62,12 +62,21 @@ The program requests the hosts below over HTTPS (see the README section "Network
 | `static.nanoka.cc` | Character art, descriptions, Star Rail light cone art | None found |
 | `enka.network` | Character and weapon images (`/ui` files only) | The API documentation asks for a custom User-Agent; the program sends its own. No attribution requirement found |
 | `gi.yatta.moe` | Genshin weapon art | None found |
-| `cdn.prydwen.gg` | Zenless Zone Zero character art (a fan site's CDN) | None found |
+| `cdn.prydwen.gg` | Zenless Zone Zero character art (a fan site's CDN): one file per featured agent, trying other spellings of the name when the first is not found | Terms of service at prydwen.gg/terms, found on 2026-12-02 in a search result (the site blocked automated access, so the page was not opened in full): a limited license for personal, non-commercial use, and no scraping, crawling or bulk extraction of data |
 | `raw.githubusercontent.com/theBowja/genshin-db` | Genshin character titles | MIT License, Copyright (c) 2020 theBowja (text below). The titles themselves are game text |
 | `act-webstatic.hoyoverse.com` | Item icons, Zenless Zone Zero portraits | HoYoverse's own server. Content belongs to HoYoverse |
 | `public-operation-*.hoyoverse.com`, `public-operation-*.mihoyo.com` | Pull history of the player's own account | HoYoverse game service, reached with the link the game saved on the player's computer |
 
 The list of permanent 5-star Light Cones in `pt/games.py` (`hsr_lightcone`) was taken from a guide page on prydwen.gg in November 2026. It lists names of items in the game and was not checked on a live account.
+
+## Projects whose procedures and constants were re-implemented
+
+The program's Python code does not import, include or translate source code of the projects below. Their source code was read, and the program's own code was written to follow the same procedures and use the same constants. Each project is credited here for that, and its license text is under "License texts". The full account (what was taken, where in the code, the commit read, what differs, how it was checked and what is not recorded) is in [docs/provenance.md](https://github.com/douglaslins/aquariawish_py/blob/main/docs/provenance.md).
+
+| Project | License and holder | Commit read | What the program takes from it |
+|---|---|---|---|
+| [HOYO_GACHA_COUNTER](https://github.com/Phunyawee/HOYO_GACHA_COUNTER) (PowerShell) | MIT, Copyright (c) 2025 Phunyawee | `ae6cce2` (2026-06-25) | How the history link is found (game folder from the game's log file, newest `data_2` file under `webCaches`, web address with an `authkey`). The history request and paging (20 items a page, `end_id`, 0.6 s between pages, 10 s timeout, a 15 s wait and up to 5 retries when the answer says "frequently"). Per game: `game_biz`, API path, banner codes and top-rarity value. Hard-pity caps by banner code. Pity counting, oldest pull first. The luck grade (SS, A, B, C and F, with cutoffs 50, 60, 73 and 76 on the average pity). The default Star Rail loss pool and the default Genshin Impact standard 5-star list. The cost of 160 per pull. |
+| [genshin.py](https://github.com/thesadru/genshin.py) (Python) | MIT, Copyright (c) 2021 sadru | `2d20ab1` (2026-10-21) | Facts only, no procedure: the error codes -100, -101 and -110, the response field `region_time_zone`, the game log file locations and the UID prefix digits. |
 
 ## Game content and trademarks
 
@@ -1932,6 +1941,62 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2020 theBowja
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+<details><summary>HOYO_GACHA_COUNTER (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2025 Phunyawee
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+<details><summary>genshin.py (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2021 sadru
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

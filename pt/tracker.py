@@ -166,7 +166,7 @@ class Tracker:
         windows = [{"start": b["start"], "end": b["end"], "names": {i["name"].lower() for i in b["items"] if i.get("name") and i.get("rank") == 5}}
                    for b in self.store.banners(game.key) if b["grp"] == group.key]
         if game.key == "hsr" and group.key == "character":
-            standard = self._settings["lossPool"]             # the user's loss pool (analysis D1)
+            standard = self._settings["lossPool"]             # the user's loss pool (HOYO_GACHA_COUNTER uses a fixed list here)
         elif game.key == "hsr" and group.key == "lightcone":
             standard = STANDARD_5.get("hsr_lightcone")        # without it every Light Cone 5-star before the first banner of the snapshot had no result
         elif group.key in ("character", "exclusive"):

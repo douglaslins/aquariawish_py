@@ -1,9 +1,14 @@
-"""Requests to the game's pull history service (rebuild analysis section 3).
+"""Requests to the game's pull history service.
+
+Credit: the procedure (20 items a page, paging with `end_id`, the pauses and timeouts, matching the message text of the answer) follows
+HOYO_GACHA_COUNTER (MIT, Copyright (c) 2025 Phunyawee, https://github.com/Phunyawee/HOYO_GACHA_COUNTER, commit ae6cce2),
+re-implemented in Python; no code was copied. The retcodes -100, -101 and -110 are also listed by genshin.py (MIT, Copyright (c) 2021 sadru, commit 2d20ab1).
+Details: docs/provenance.md.
 
 The history is read page by page, newest first: 20 items a page, the next page asks for items older than the last id of this one
 (`end_id`), and the list is empty after the oldest pull. About 0.6 s are left between requests. The service answers `retcode` 0 or an
-error with a `message`; the reference program matches the message text (so does this one, and the two retcode numbers commonly seen,
--100 and -101 for the key, -110 for "too frequently" [U]).
+error with a `message`; the program matches the message text, as HOYO_GACHA_COUNTER does, and also the retcode numbers -100 and -101
+(the key) and -110 ("too frequently") [U].
 
 Nothing here writes the address or the key to a log. `http` and `sleep` are parameters so tests do not need a network or time.
 """

@@ -172,7 +172,7 @@
     });
   }
 
-  // Pity, guarantee and the result of every 5-star, oldest to newest (rebuild analysis section 5).
+  // Pity, guarantee and the result of every 5-star, oldest to newest (the same rules as pt/engine.py).
   function derive(game, key) {
     const id = `${game}/${key}`;
     if (sample.derived[id]) return sample.derived[id];

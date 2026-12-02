@@ -25,7 +25,7 @@ Desktop application that stores pull history (wishes, warps, signal searches) fo
 
 Unofficial fan project. Account sync has only run against a simulated service, not against live game servers ([details](docs/account-sync.md)).
 
-Developed with Claude Sonnet 5.5, including this README. UI/UX and the logo banner designed by hand.
+Developed with Claude Sonnet 5.5, including this README. UI/UX and the logo banner designed by hand. Tools, research files and credits: [docs/provenance.md](docs/provenance.md).
 
 ## Features
 
@@ -94,7 +94,7 @@ The program sends HTTP GET requests to the hosts below. It has no analytics or t
 
 | Host | Used for |
 |---|---|
-| `api.ennead.cc` | Current banners of the three games, at start. The address can be changed in Settings > Data sources. |
+| `api.ennead.cc` | Current banners of the three games, at start. A public service with the routes of [hoyoverse-api](https://github.com/torikushiii/hoyoverse-api); who runs it is not recorded here. The address can be changed in Settings > Data sources. |
 | `public-operation-hk4e-sg.hoyoverse.com`, `public-operation-hk4e.mihoyo.com` | Genshin Impact pull history. |
 | `public-operation-hkrpg-sg.hoyoverse.com`, `public-operation-hkrpg.mihoyo.com` | Honkai: Star Rail pull history. |
 | `public-operation-nap-sg.hoyoverse.com`, `public-operation-nap.mihoyo.com` | Zenless Zone Zero pull history. |
@@ -102,7 +102,7 @@ The program sends HTTP GET requests to the hosts below. It has no analytics or t
 | `static.nanoka.cc` | Character art, descriptions, Star Rail light cone art. |
 | `enka.network` | Character and weapon art. |
 | `gi.yatta.moe` | Genshin weapon art. |
-| `raw.githubusercontent.com` | Genshin character titles (genshin-db repository). |
+| `raw.githubusercontent.com` | Genshin character titles ([genshin-db](https://github.com/theBowja/genshin-db) repository). |
 | `cdn.prydwen.gg` | Zenless Zone Zero character art (a fan site's CDN). |
 
 - History requests carry the saved link key (`authkey`) and go only to hosts under `hoyoverse.com`, `mihoyo.com` or `hoyolab.com`. Details: [Privacy and data](docs/privacy-and-data.md).
@@ -145,9 +145,14 @@ python -m unittest discover -s tests
 - [Interface (HTML, CSS, JS)](pulls_tracker_ui/README.md)
 - [Audit changes](AUDIT_CHANGES.md)
 
+## Credits
+
+- Procedures and constants for finding the history link, paging the history, counting pity and grading luck were re-implemented in Python from [HOYO_GACHA_COUNTER](https://github.com/Phunyawee/HOYO_GACHA_COUNTER) (MIT, Copyright (c) 2025 Phunyawee). No code was copied.
+- A few facts (error codes, log file locations, UID prefixes) are shared with [genshin.py](https://github.com/thesadru/genshin.py) (MIT, Copyright (c) 2021 sadru). Other projects, research files, tools and what is not recorded: [docs/provenance.md](docs/provenance.md).
+
 ## License and legal
 
-- The program's code, documentation, icon and logo banner (drawn by hand) are under the [MIT License](LICENSE). Third-party software, fonts, icons and data keep their licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- The program's code, documentation, icon and logo banner (drawn by hand) are under the [MIT License](LICENSE). Third-party software, fonts, icons and data keep their licenses, and the projects whose procedures were re-implemented are credited with theirs: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Game content and materials are trademarks and copyrights of their respective publisher and its licensors. Genshin Impact, Honkai: Star Rail and Zenless Zone Zero: © All rights reserved by miHoYo. © COGNOSPHERE. All rights reserved. "HoYoverse" is a trademark of COGNOSPHERE PTE. LTD.
 - Other properties and any right, title, and interest thereof and therein (intellectual property rights included) not derived from these games belong to their respective owners.
 - As fan wikis do, the project claims no license for the game images, including those in the screenshots. It asserts fair use or the equivalent exception under applicable law. HoYoverse has not licensed or approved this.
